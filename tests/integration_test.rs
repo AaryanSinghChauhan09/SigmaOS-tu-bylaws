@@ -3,7 +3,7 @@
 use std::io::Write;
 use tu_bylaws::{BylawsDocument, ProposalKind, ProposalState, SvpEngine, Vote, parse_document, load_document};
 
-const ADOC: &str = "Trusted User Bylaws\n===================\nTrusted Users <aur-general@archlinux.org>\n1.3, 2013-08-07\n\nSummary\n-------\nThis document describes the bylaws.\n\nStandard Voting Procedure\n-------------------------\nSVP begins with a proposal.\n";
+const ADOC: &str = "Trusted User Bylaws\n===================\nTrusted Users <aur-general@mirror.sigmaos.org>\n1.3, 2013-08-07\n\nSummary\n-------\nThis document describes the bylaws.\n\nStandard Voting Procedure\n-------------------------\nSVP begins with a proposal.\n";
 
 #[test]
 fn test_document_parse() {

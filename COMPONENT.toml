@@ -3,7 +3,7 @@ name = "SigmaOS-tu-bylaws"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS tu-bylaws component (Arch Linux inspired)"
+description = "SigmaOS tu-bylaws component (SigmaOS inspired)"
 upstream = ["https://github.com/archlinux/tu-bylaws"]
 
 [contract]

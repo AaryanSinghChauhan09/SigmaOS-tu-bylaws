@@ -1,6 +1,6 @@
 # SigmaOS-tu-bylaws
 
-SigmaOS tu-bylaws component (Arch Linux inspired)
+SigmaOS tu-bylaws component (SigmaOS inspired)
 
 - **Category:** Documentation
 - **Engine:** governance_doc
