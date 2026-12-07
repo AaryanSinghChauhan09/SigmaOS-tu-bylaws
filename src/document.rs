@@ -97,7 +97,7 @@ pub fn parse_document(text: &str) -> BylawsDocument {
             i += 2;
             continue;
         }
-        if let Some(ref mut s) = cur {
+        if cur.is_some() {
             body.push_str(line);
             body.push('\n');
         }

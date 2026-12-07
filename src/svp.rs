@@ -166,16 +166,16 @@ impl SvpEngine {
             .ok_or_else(|| BylawsError::Svp(format!("unknown proposal {id}")))?;
         let day = 86400i64;
         match p.state {
-            ProposalState::Discussion => {
-                if now >= p.discussion_start + self.config.discussion_days as i64 * day {
-                    p.state = ProposalState::Voting;
-                    p.voting_start = now;
-                }
+            ProposalState::Discussion
+                if now >= p.discussion_start + self.config.discussion_days as i64 * day =>
+            {
+                p.state = ProposalState::Voting;
+                p.voting_start = now;
             }
-            ProposalState::Voting => {
-                if now >= p.voting_start + self.config.voting_days as i64 * day {
-                    p.state = ProposalState::Tallying;
-                }
+            ProposalState::Voting
+                if now >= p.voting_start + self.config.voting_days as i64 * day =>
+            {
+                p.state = ProposalState::Tallying;
             }
             _ => {}
         }
