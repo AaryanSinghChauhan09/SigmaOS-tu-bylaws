@@ -89,7 +89,10 @@ pub struct SvpConfig {
 
 impl Default for SvpConfig {
     fn default() -> Self {
-        Self { discussion_days: 5, voting_days: 7 }
+        Self {
+            discussion_days: 5,
+            voting_days: 7,
+        }
     }
 }
 
@@ -137,15 +140,18 @@ impl SvpEngine {
     pub fn propose(&mut self, title: &str, kind: ProposalKind, now: i64) -> u64 {
         let id = self.next_id;
         self.next_id += 1;
-        self.proposals.insert(id, Proposal {
+        self.proposals.insert(
             id,
-            title: title.to_string(),
-            kind,
-            state: ProposalState::Discussion,
-            discussion_start: now,
-            voting_start: 0,
-            votes: BTreeMap::new(),
-        });
+            Proposal {
+                id,
+                title: title.to_string(),
+                kind,
+                state: ProposalState::Discussion,
+                discussion_start: now,
+                voting_start: 0,
+                votes: BTreeMap::new(),
+            },
+        );
         id
     }
 
@@ -154,7 +160,9 @@ impl SvpEngine {
     /// `now` is unix timestamp. Discussion ends after `discussion_days`,
     /// voting ends after `voting_days` from voting_start.
     pub fn advance(&mut self, id: u64, now: i64) -> Result<ProposalState, BylawsError> {
-        let p = self.proposals.get_mut(&id)
+        let p = self
+            .proposals
+            .get_mut(&id)
             .ok_or_else(|| BylawsError::Svp(format!("unknown proposal {id}")))?;
         let day = 86400i64;
         match p.state {
@@ -180,7 +188,8 @@ impl SvpEngine {
         let p = self.proposals.get_mut(&id).unwrap();
         if p.state != ProposalState::Voting {
             return Err(BylawsError::Svp(format!(
-                "cannot vote in state {:?}", p.state
+                "cannot vote in state {:?}",
+                p.state
             )));
         }
         p.votes.insert(voter.to_string(), vote);
@@ -193,7 +202,8 @@ impl SvpEngine {
         let p = self.proposals.get_mut(&id).unwrap();
         if p.state != ProposalState::Tallying {
             return Err(BylawsError::Svp(format!(
-                "cannot tally in state {:?}", p.state
+                "cannot tally in state {:?}",
+                p.state
             )));
         }
         let mut t = VoteTally::default();
@@ -209,13 +219,15 @@ impl SvpEngine {
         // - Amendment: YES >= 2/3 of votes cast.
         // - Other: YES > half of votes cast.
         let accepted = match p.kind {
-            ProposalKind::NewTu | ProposalKind::RemoveTu => {
-                t.yes_exceeds_half(self.tu_count)
-            }
+            ProposalKind::NewTu | ProposalKind::RemoveTu => t.yes_exceeds_half(self.tu_count),
             ProposalKind::Amendment => t.yes_two_thirds(),
             ProposalKind::Other => t.cast() > 0 && t.yes * 2 > t.cast(),
         };
-        p.state = if accepted { ProposalState::Accepted } else { ProposalState::Rejected };
+        p.state = if accepted {
+            ProposalState::Accepted
+        } else {
+            ProposalState::Rejected
+        };
         Ok((p.state, t))
     }
 

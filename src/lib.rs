@@ -15,6 +15,6 @@ pub mod document;
 pub mod error;
 pub mod svp;
 
-pub use document::{BylawsDocument, Section, load_document, parse_document};
+pub use document::{load_document, parse_document, BylawsDocument, Section};
 pub use error::BylawsError;
 pub use svp::{Proposal, ProposalKind, ProposalState, SvpConfig, SvpEngine, Vote, VoteTally};

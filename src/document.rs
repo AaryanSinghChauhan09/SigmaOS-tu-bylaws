@@ -30,7 +30,9 @@ impl BylawsDocument {
     /// Find a section by title (case-insensitive contains).
     pub fn find_section(&self, needle: &str) -> Option<&Section> {
         let n = needle.to_lowercase();
-        self.sections.iter().find(|s| s.title.to_lowercase().contains(&n))
+        self.sections
+            .iter()
+            .find(|s| s.title.to_lowercase().contains(&n))
     }
 
     /// All section titles.
@@ -47,7 +49,11 @@ pub fn parse_document(text: &str) -> BylawsDocument {
     // Title: first line ending with '=' underline style "Title\n===..."
     while i < lines.len() {
         let line = lines[i].trim();
-        if !line.is_empty() && i + 1 < lines.len() && lines[i + 1].chars().all(|c| c == '=') && !lines[i + 1].is_empty() {
+        if !line.is_empty()
+            && i + 1 < lines.len()
+            && lines[i + 1].chars().all(|c| c == '=')
+            && !lines[i + 1].is_empty()
+        {
             doc.title = line.to_string();
             i += 2;
             break;
@@ -57,7 +63,10 @@ pub fn parse_document(text: &str) -> BylawsDocument {
     // Version: look for "X.Y, date" pattern in first ~10 lines.
     for line in lines.iter().take(10) {
         let t = line.trim();
-        if t.chars().next().map(|c| c.is_ascii_digit()).unwrap_or(false)
+        if t.chars()
+            .next()
+            .map(|c| c.is_ascii_digit())
+            .unwrap_or(false)
             && t.contains(',')
         {
             doc.version = t.to_string();
@@ -75,7 +84,10 @@ pub fn parse_document(text: &str) -> BylawsDocument {
             && lines[i + 1].len() >= 3;
         if next_is_dashes && !line.trim().is_empty() {
             if let Some(s) = cur.take() {
-                doc.sections.push(Section { body: std::mem::take(&mut body), ..s });
+                doc.sections.push(Section {
+                    body: std::mem::take(&mut body),
+                    ..s
+                });
             }
             cur = Some(Section {
                 title: line.trim().to_string(),

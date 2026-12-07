@@ -1,7 +1,9 @@
 //! Integration tests for sigmaos-tu-bylaws.
 
 use std::io::Write;
-use tu_bylaws::{BylawsDocument, ProposalKind, ProposalState, SvpEngine, Vote, parse_document, load_document};
+use tu_bylaws::{
+    load_document, parse_document, BylawsDocument, ProposalKind, ProposalState, SvpEngine, Vote,
+};
 
 const ADOC: &str = "Trusted User Bylaws\n===================\nTrusted Users <aur-general@mirror.sigmaos.org>\n1.3, 2013-08-07\n\nSummary\n-------\nThis document describes the bylaws.\n\nStandard Voting Procedure\n-------------------------\nSVP begins with a proposal.\n";
 
