@@ -1,6 +1,6 @@
 ---
 name: sigmaos-tu-bylaws-maintenance
-description: Maintain SigmaOS-tu-bylaws (system): SigmaOS tu-bylaws component (SigmaOS inspired)
+description: "Maintain SigmaOS-tu-bylaws (system): SigmaOS tu-bylaws component (SigmaOS inspired)"
 ---
 
 # SigmaOS-tu-bylaws Maintenance & Parity Skill
