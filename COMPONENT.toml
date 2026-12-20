@@ -3,7 +3,7 @@ name = "SigmaOS-tu-bylaws"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS tu-bylaws component (SigmaOS inspired)"
+description = "Standard Voting Procedure (SVP) engine"
 upstream = ["https://github.com/archlinux/tu-bylaws"]
 
 [contract]
