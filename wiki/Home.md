@@ -1,6 +1,6 @@
 # SigmaOS-tu-bylaws
 
-SigmaOS tu-bylaws component (SigmaOS inspired)
+Standard Voting Procedure (SVP) engine.
 
 ## Overview
 
