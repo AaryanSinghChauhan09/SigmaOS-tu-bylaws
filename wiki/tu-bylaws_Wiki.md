@@ -4,7 +4,7 @@ SigmaOS tu-bylaws component (SigmaOS inspired)
 
 ## Component contract
 
-- **Provides:** bylaws-doc, svp-engine, vote-tally
+- **Provides:** `bylaws-doc`, `svp-engine`, `vote-tally`
 - **Maturity:** Implemented
 - **Language:** rust
 
