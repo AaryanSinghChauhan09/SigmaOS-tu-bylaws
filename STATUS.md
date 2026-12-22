@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS tu-bylaws component (SigmaOS inspired)
+- **Description:** Standard Voting Procedure (SVP) engine
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-tu-bylaws` · Version `0.1.0` · Kind `governance_doc` · Category `Documentation`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
